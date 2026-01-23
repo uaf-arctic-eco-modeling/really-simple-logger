@@ -33,5 +33,5 @@ version = {attr = "rs_logger.__version__"}
 readme = {file = ["README.md"]}
 
 [project.urls]
-Homepage = "https://www.google.com"
+Homepage = "https://github.com/uaf-arctic-eco-modeling/really-simple-logger"
 
