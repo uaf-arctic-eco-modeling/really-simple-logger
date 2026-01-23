@@ -1,0 +1,37 @@
+[build-system]
+requires = [
+  "setuptools>=61.0",
+]
+
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "really_simple_logger"
+dynamic = ["version"]
+license = {file = "LICENSE.txt"}
+description = 'TODO'
+requires-python = ">=3.8"
+keywords = []
+authors = [
+  { name = "Rawser Spicer", email = "rwspicer@alaska.edu" },
+  { name = "Tobey Carman", email = "tcarman2@alaska.edu " },
+]
+maintainers = [
+  { name = "Rawser Spicer", email = "rwspicer@alaska.edu" },
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+]
+
+[tool.setuptools.dynamic]
+
+version = {attr = "rs_logger.__version__"} 
+readme = {file = ["README.md"]}
+
+[project.urls]
+Homepage = "https://www.google.com"
+
