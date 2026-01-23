@@ -5,6 +5,10 @@ Really simple logger class, originally created for the
 https://github.com/uaf-arctic-eco-modeling/Input_production
 project
 
+installation
+------------
+
+clone repo and run `pip install .`
 
 use
 ---
