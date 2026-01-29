@@ -1,6 +1,6 @@
 [build-system]
 requires = [
-  "setuptools>=61.0",
+  "setuptools >= 77.0.3",
 ]
 
 build-backend = "setuptools.build_meta"
@@ -9,10 +9,9 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "really_simple_logger"
 dynamic = ["version"]
-license = {file = "LICENSE"}
-description = 'Really simple logging tools'
+description = "Really simple logging tools"
 requires-python = ">=3.8"
-keywords = []
+keywords = ["logger", "logging", "log"]
 authors = [
   { name = "Rawser Spicer", email = "rwspicer@alaska.edu" },
   { name = "Tobey Carman", email = "tcarman2@alaska.edu " },
@@ -26,6 +25,8 @@ classifiers = [
 ]
 dependencies = [
 ]
+license = "MIT"
+license-files = ["LICEN[CS]E*"]
 
 [tool.setuptools.dynamic]
 
