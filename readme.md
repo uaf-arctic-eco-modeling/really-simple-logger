@@ -8,7 +8,7 @@ project
 installation
 ------------
 
-clone repo and run `pip install .`
+Install with `pip install really-simple-logger`
 
 use
 ---
