@@ -15,14 +15,15 @@ from pathlib import Path
 ## message types 
 MsgType = Enum(
     'MsgType', 
-    [('debug', 0 ), ('info', 1), ('warn', 2), ('error', 3)]
+    [('debug', 0 ), ('info', 1), ('warn', 2), ('error', 3), ('pedantic', 4)]
 )
 
 ## Message levels
 ERROR = [MsgType.error]
 WARN  = ERROR + [MsgType.warn]
 INFO  = WARN  + [MsgType.info]
-DEBUG = INFO  + [MsgType.debug] 
+PEDANTIC = INFO + [MsgType.pedantic]
+DEBUG = PEDANTIC + [MsgType.debug] 
 
 
 @dataclass
@@ -40,7 +41,21 @@ class LogMsg:
     """
     text: str
     msg_type: MsgType
-    time: datetime = field(default_factory=datetime.now)
+    time: datetime  = field(default_factory=datetime.now)
+    show_type: bool = field(default=True)
+    show_time: bool = field(default=True)
+    def __repr__(self):
+        msg = ""
+        if self.show_type:
+            msg += f'{self.msg_type.name.upper()}'
+        if self.show_time: 
+            if self.show_type:
+               msg += f' ' 
+            msg += f'[{self.time}]'
+        if self.show_type or self.show_time:
+            msg += ': '
+        msg += f'{self.text}\n'
+        return msg
 
 
 class MalformedLogMsgError(Exception):
@@ -110,7 +125,7 @@ class Logger(UserList):
 
         with path.open(mode) as fd:
             for item in self:
-                fd.write(f'{item.msg_type.name.upper()} [{item.time}]: {item.text}\n')
+                fd.write(item)
 
         if clear: self.clear()
 
@@ -132,10 +147,16 @@ class Logger(UserList):
             raise MalformedLogMsgError('Only LogMsg Items may be appended')
         else:
             if item.msg_type in self.verbose_levels:
-                print(f'{item.msg_type.name.upper()} [{item.time}]: {item.text}')
+                print(item)
             super().append(item)
 
-    def log(self, text:str, msg_type: MsgType = MsgType.info):
+    def log(
+            self, 
+            text:str, 
+            msg_type: MsgType = MsgType.info, 
+            show_type: bool = True, 
+            show_time: bool = True
+        ):
         """Add Generic messge to log 
 
         Parameters
@@ -144,45 +165,81 @@ class Logger(UserList):
             text of message
         msg_type: MsgType, defaults MsgType.info
             message type
+        show_type: bool, default True 
+            Show the msg type in log when true
+        show_time: bool, default True 
+            Show the msg time in log when true
         """
-        self.append(LogMsg(text, msg_type))
+        self.append(
+            LogMsg(text, msg_type, show_type=show_type, show_time=show_time)
+        )
 
-    def debug(self, text:str):
+    def debug(self, text:str, show_type: bool = True, show_time: bool = True):
         """Adds debug message
 
         Parameters
         ----------
         text: str
             text of message
+        show_type: bool, default True 
+            Show the msg type in log when true
+        show_time: bool, default True 
+            Show the msg time in log when true
         """
-        self.log(text, MsgType.debug)
+        self.log(text, MsgType.debug, show_type=show_type, show_time=show_time)
 
-    def info(self, text:str):
+    def info(self, text:str, show_type: bool = True, show_time: bool = True):
         """Adds info message
 
         Parameters
         ----------
         text: str
             text of message
+        show_type: bool, default True 
+            Show the msg type in log when true
+        show_time: bool, default True 
+            Show the msg time in log when true
         """
-        self.log(text, MsgType.info)
+        self.log(text, MsgType.info, show_type=show_type, show_time=show_time)
 
-    def warn(self, text:str):
+    def warn(self, text:str, show_type: bool = True, show_time: bool = True):
         """Adds warning message
 
         Parameters
         ----------
         text: str
             text of message
+        show_type: bool, default True 
+            Show the msg type in log when true
+        show_time: bool, default True 
+            Show the msg time in log when true
         """
-        self.log(text, MsgType.warn)
+        self.log(text, MsgType.warn, show_type=show_type, show_time=show_time)
     
-    def error(self, text:str):
+    def pedantic(self, text:str, show_type: bool = True, show_time: bool = True):
+        """Adds pedantic message
+
+        Parameters
+        ----------
+        text: str
+            text of message
+        show_type: bool, default True 
+            Show the msg type in log when true
+        show_time: bool, default True 
+            Show the msg time in log when true
+        """
+        self.log(text, MsgType.pedantic, show_type=show_type, show_time=show_time)
+    
+    def error(self, text:str, show_type: bool = True, show_time: bool = True):
         """Adds error message
 
         Parameters
         ----------
         text: str
             text of message
+        show_type: bool, default True 
+            Show the msg type in log when true
+        show_time: bool, default True 
+            Show the msg time in log when true
         """
-        self.log(text, MsgType.error)
+        self.log(text, MsgType.error, show_type=show_type, show_time=show_time)
